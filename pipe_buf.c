@@ -77,7 +77,9 @@ int main() {
 
     pid_t pid1 = fork();
     if (pid1 == 0) {
-        close(res_cap_pipe[0]); close(res_pb_pipe[0]); close(res_pb_pipe[1]);
+        close(res_cap_pipe[0]);
+        close(res_pb_pipe[0]);
+        close(res_pb_pipe[1]);
         close(data_pipe[0]); 
         signal(SIGPIPE, SIG_IGN);
         
@@ -95,8 +97,11 @@ int main() {
 
     pid_t pid2 = fork();
     if (pid2 == 0) {
-        close(res_cap_pipe[0]); close(res_cap_pipe[1]); close(res_pb_pipe[0]);
-        close(data_pipe[0]); close(data_pipe[1]); 
+        close(res_cap_pipe[0]);
+        close(res_cap_pipe[1]); 
+        close(res_pb_pipe[0]);
+        close(data_pipe[0]);
+        close(data_pipe[1]); 
         
         size_t low = 1, high = 65536, pb = 0;
         while (low <= high) {
@@ -115,7 +120,8 @@ int main() {
     }
 
     close(data_pipe[1]); // Родитель не пишет
-    close(res_cap_pipe[1]); close(res_pb_pipe[1]); 
+    close(res_cap_pipe[1]); 
+    close(res_pb_pipe[1]); 
     int confirm_pipe[2];
     if (pipe(confirm_pipe) == -1) { perror("pipe"); exit(EXIT_FAILURE); }
     
